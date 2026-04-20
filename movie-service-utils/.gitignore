@@ -1,0 +1,72 @@
+# Build artifacts
+target/
+build/
+out/
+bin/
+*.jar
+*.war
+*.ear
+
+# Java compiled classes
+*.class
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+.m2/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+.apt_generated_tests/
+
+# Eclipse
+.metadata/
+.recommenders/
+
+# IntelliJ
+*.iws
+*.iml
+*.ipr
+out/
+
+# NetBeans
+nbproject/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Package files
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Gradle (in case someone uses both)
+.gradle/
+
+# Dependencies folder (if created by custom tasks)
+dependencies/
