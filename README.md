@@ -4,7 +4,20 @@
 
 ## **Overview**
 
-This project is a demo of AWS Transform custom transformations. This is a Java 1.8 based microservice application which displays free list of movies for the month based on configuration stored in AWS AppConfig service using AWS SDK. This application was first open sourced in 2020 and uses legacy versions of libraries such as Spring Boot 2.x, Log4j 2.13.x, Mockito 1.x, Javax and Junit 4. 
+This project is a demo of AWS Transform custom transformations. This is a Java 21 based microservice application which displays free list of movies for the month based on configuration stored in AWS AppConfig service using AWS SDK. This application was migrated from Java 1.8 to Java 21 with Spring Boot 3.2.1, Jakarta EE 9+, JUnit 5, and modern Java language features including records, text blocks, switch expressions, stream operations, pattern matching, and Optional.
+
+### **Build Prerequisites**
+- **Java 21** (Amazon Corretto 21 or equivalent JDK 21 distribution)
+- **Maven 3.6.3** or higher
+- **Spring Boot 3.2.1** (managed via parent POM)
+
+### **Key Dependencies**
+- Spring Boot 3.2.1 (spring-boot-starter-parent)
+- AWS SDK for Java v2 (2.20.0)
+- Jakarta Validation API 3.0.2
+- Log4j 2.21.0
+- JUnit 5 (Jupiter) via spring-boot-starter-test
+- Mockito 5.x via spring-boot-starter-test
 
 AWS Transform custom can upgrade the JDK version along with dependencies and associated code changes. You can use JetBrains/Visual Studio Code or Command line interface for upgrades. AWS Transform first builds your code in the source language version and verifies that it has the information necessary to transform your code. After AWS Transform successfully transforms your code, you verify and accept the changes in your integrated development environment (IDE)/CLI. Currently, AWS Transform can upgrade Java 8 and Java 11 code to Java 17/21 code.
 
@@ -15,7 +28,7 @@ Refer to following blog posts for additional information
 
 ## **CI/CD Pipeline Configuration**
 
-**In preparation for AWS Transform custom transformations**, this project includes pre-configured CI/CD pipelines that automatically adapt to both Java 8 (pre-transformation) and Java 17 (post-transformation) code. These pipelines ensure your build process works seamlessly before, during, and after the AWS Transform transformation process:
+**In preparation for AWS Transform custom transformations**, this project includes pre-configured CI/CD pipelines that automatically adapt to both Java 8 (pre-transformation) and Java 21 (post-transformation) code. These pipelines ensure your build process works seamlessly before, during, and after the AWS Transform transformation process:
 
 ### **GitHub Actions Workflow**
 
@@ -34,7 +47,7 @@ The `.github/workflows/q-code-transformation.yml` file provides:
 
 The `.gitlab-ci.yml` file provides:
 - **Intelligent Java version detection** by scanning `pom.xml` content
-- **Dynamic Maven image selection** (Java 8 or Java 17)
+- **Dynamic Maven image selection** (Java 8 or Java 21)
 - **Complete build pipeline** with compile, test, and package stages
 - **Docker containerization** with Kaniko
 - **AWS Transform transformation support** with required artifacts
@@ -49,7 +62,7 @@ The `.gitlab-ci.yml` file provides:
 
 **Key Features:**
 - **Pre-transformation**: Uses Java 8 with Maven 3.8 for legacy code
-- **Post-transformation**: Automatically switches to Java 17 with compatible Maven version
+- **Post-transformation**: Automatically switches to Java 21 with compatible Maven version
 - **Artifact optimization**: Prevents upload size errors while maintaining functionality
 - **AWS Transform compatibility**: Provides required job structure and artifacts
 
