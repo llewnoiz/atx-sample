@@ -29,7 +29,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import jakarta.validation.Valid;
 
-import static org.springframework.web.bind.annotation.RequestMethod.POST;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController
 public class MoviesController {
@@ -72,23 +72,23 @@ public class MoviesController {
     @GetMapping("/")
     public String welcome() {
         logger.info("Welcome endpoint accessed");
-        StringBuilder html = new StringBuilder();
-        html.append("<!DOCTYPE html>");
-        html.append("<html><head><title>Movie Service Application</title>");
-        html.append("<style>body{font-family:Arial,sans-serif;margin:40px;background:#f5f5f5;}");
-        html.append("h1{color:#333;}.container{background:white;padding:30px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}");
-        html.append("a{color:#0066cc;text-decoration:none;margin:10px 0;display:block;}a:hover{text-decoration:underline;}</style>");
-        html.append("</head><body><div class='container'>");
-        html.append("<h1>Welcome to Movie Service Application</h1>");
-        html.append("<p>This is a Spring Boot application demonstrating AWS AppConfig integration.</p>");
-        html.append("<h2>Available Endpoints:</h2>");
-        html.append("<a href='movies/getMovies'>View Movies List</a>");
-        html.append("<a href='movies/analytics/high-rated'>High-Rated Movies</a>");
-        html.append("<a href='movies/analytics/genre/ACTION'>Movies by Genre (ACTION)</a>");
-        html.append("<a href='movies/export/html'>Export Movies as HTML</a>");
-        html.append("<a href='movies/analytics/summary'>Movies Summary</a>");
-        html.append("</div></body></html>");
-        return html.toString();
+        return """
+                <!DOCTYPE html>\
+                <html><head><title>Movie Service Application</title>\
+                <style>body{font-family:Arial,sans-serif;margin:40px;background:#f5f5f5;}\
+                h1{color:#333;}.container{background:white;padding:30px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}\
+                a{color:#0066cc;text-decoration:none;margin:10px 0;display:block;}a:hover{text-decoration:underline;}</style>\
+                </head><body><div class='container'>\
+                <h1>Welcome to Movie Service Application</h1>\
+                <p>This is a Spring Boot application demonstrating AWS AppConfig integration.</p>\
+                <h2>Available Endpoints:</h2>\
+                <a href='movies/getMovies'>View Movies List</a>\
+                <a href='movies/analytics/high-rated'>High-Rated Movies</a>\
+                <a href='movies/analytics/genre/ACTION'>Movies by Genre (ACTION)</a>\
+                <a href='movies/export/html'>Export Movies as HTML</a>\
+                <a href='movies/analytics/summary'>Movies Summary</a>\
+                </div></body></html>\
+                """;
     }
 
     /**
@@ -142,7 +142,7 @@ public class MoviesController {
         }
     }
 
-    @RequestMapping(value = "/movies/{movie}/edit", method = POST)
+    @PostMapping("/movies/{movie}/edit")
     public String processUpdateMovie(@Valid Movie movie, BindingResult result, @PathVariable("movieId") int movieId) {
         if (!MovieUtils.isValidMovieName(movie.getMovieName())) {
             result.rejectValue("name", "error.name", "Invalid movie name");

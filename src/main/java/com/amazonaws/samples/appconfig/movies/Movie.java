@@ -1,5 +1,7 @@
 package com.amazonaws.samples.appconfig.movies;
 
+import java.util.Objects;
+
 public class Movie {
 
     private long id;
@@ -82,42 +84,12 @@ public class Movie {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        Movie other = (Movie) obj;
-        
-        if (movieName == null) {
-            if (other.movieName != null) {
-                return false;
-            }
-        } else if (!movieName.equals(other.movieName)) {
-            return false;
-        }
-        
-        if (Double.doubleToLongBits(rating) != Double.doubleToLongBits(other.rating)) {
-            return false;
-        }
-        
-        if (genre == null) {
-            if (other.genre != null) {
-                return false;
-            }
-        } else if (!genre.equals(other.genre)) {
-            return false;
-        }
-        
-        if (year != other.year) {
-            return false;
-        }
-        
-        return true;
+        if (this == obj) return true;
+        if (!(obj instanceof Movie other)) return false;
+        return Objects.equals(movieName, other.movieName)
+            && Double.compare(rating, other.rating) == 0
+            && Objects.equals(genre, other.genre)
+            && year == other.year;
     }
 
     /**
@@ -126,14 +98,7 @@ public class Movie {
      */
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((movieName == null) ? 0 : movieName.hashCode());
-        long temp = Double.doubleToLongBits(rating);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
-        result = prime * result + ((genre == null) ? 0 : genre.hashCode());
-        result = prime * result + year;
-        return result;
+        return Objects.hash(movieName, rating, genre, year);
     }
     
     @Override
